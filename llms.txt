@@ -1,0 +1,10 @@
+<!-- Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org) -->
+# WaterWaveDocs
+
+Build a book, HTML pages and Markdown for a Julia library. Use only trusted libraries. The build executes their Julia code. The tool runs locally and does not publish.
+
+[Start with a library](README.md#the-first-book) and use the versions in [Project.toml](Project.toml). The [Demo](test/Demo) contains a [page](test/Demo/docs/src/index.md), a [book](test/Demo/docs/manual/manual.typ), an [example](test/Demo/docs/examples/half.jl) and a [Makefile](test/Demo/Makefile).
+
+From the library directory run `make docs` and `make check` with `TOOL` set to the absolute path of WaterWaveDocs. Read `docs/build/llms.txt` for the page list, `llms-full.txt` in that directory for the complete text and `manual.pdf` for the book.
+
+Read the [author’s guide](GUIDE.md) for shared examples, mathematics, figures and references. See [the working instructions](AGENTS.md) and [tests](test/runtests.jl) before changing the tool. The [code licence](LICENSE) is MIT. The [fonts](fonts/OFL.txt) retain their own licence.

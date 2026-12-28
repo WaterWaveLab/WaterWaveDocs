@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org) -->
+<!-- The colours of the programs in a manual: navy words, teal texts, ochre numbers, grey comments. -->
+<plist version="1.0">
+<dict>
+  <key>name</key><string>WaterWaveLab</string>
+  <key>settings</key>
+  <array>
+    <dict><key>settings</key><dict><key>foreground</key><string>#1C1C1C</string></dict></dict>
+    <dict><key>scope</key><string>comment</string>
+      <key>settings</key><dict><key>foreground</key><string>#5C6670</string><key>fontStyle</key><string>italic</string></dict></dict>
+    <dict><key>scope</key><string>string</string>
+      <key>settings</key><dict><key>foreground</key><string>#0A6A78</string></dict></dict>
+    <dict><key>scope</key><string>constant.numeric</string>
+      <key>settings</key><dict><key>foreground</key><string>#8F4F0E</string></dict></dict>
+    <dict><key>scope</key><string>keyword, storage</string>
+      <key>settings</key><dict><key>foreground</key><string>#17365D</string><key>fontStyle</key><string>bold</string></dict></dict>
+    <dict><key>scope</key><string>keyword.operator</string>
+      <key>settings</key><dict><key>foreground</key><string>#1C1C1C</string><key>fontStyle</key><string></string></dict></dict>
+  </array>
+</dict>
+</plist>

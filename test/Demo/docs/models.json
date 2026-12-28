@@ -1,0 +1,21 @@
+[
+  {
+    "key": "transport",
+    "name": "Transport at constant speed",
+    "equation": "u_t + c u_x = 0",
+    "symbols": [
+      ["u", "Surface elevation", "m"],
+      ["x", "Position along the channel", "m"],
+      ["t", "Time", "s"],
+      ["c", "Speed to the right", "m/s"]
+    ],
+    "describes": "A signal travels along a channel without changing shape.",
+    "assumes": "Every part of the signal travels at the same speed ``c > 0``.",
+    "suits": "Use this model to place a gauge halfway along the path of a crest. The shape of the crest need not be known.",
+    "conserves": "For a periodic wave the integral of the elevation over one period stays constant.",
+    "solutions": "Every smooth initial profile ``f`` gives ``u(x,t) = f(x - c t)``.",
+    "source": "The book derives the solution by following a point on the wave.",
+    "use": "Use [`midpoint`](@ref) as `midpoint(2, 8)`. The gauge lies [distance](@number) metres from each mark.",
+    "covers": ["midpoint"]
+  }
+]

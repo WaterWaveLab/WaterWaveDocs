@@ -1,0 +1,8 @@
+# Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org)
+cff-version: 1.2.0
+message: "Please cite WaterWaveDocs when using this example."
+title: Demo
+authors:
+  - given-names: Denys
+    family-names: Dutykh
+license: MIT

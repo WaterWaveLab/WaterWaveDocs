@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · {library}</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="{address}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WaterWaveLab">
+<meta property="og:url" content="{address}">
+<meta property="og:title" content="{title} · {library}">
+<meta property="og:description" content="{description}">
+<meta property="og:image" content="{base}card.jpg?v={version}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{library}, a Julia library of WaterWaveLab: its name above a calm sea and a red sun">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@ddutykh">
+<meta name="theme-color" content="#c9dbe6">
+<link rel="alternate" type="text/markdown" title="This page in Markdown" href="{page}.md">
+<link rel="icon" href="emblem.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="book.css">
+<script src="reader.js" defer></script>
+</head>
+<body data-library="{library}">
+<a class="skip" href="#{page}">Skip to the text</a>
+<header class="bar">
+<div class="wrap">
+<a class="brand" href="https://waterwavelab.org/"><img src="emblem.svg" width="38" height="38" alt="WaterWaveLab"><span aria-hidden="true">WaterWaveLab</span></a>
+<a class="name" href="index.html">{library}<span> {version}</span></a>
+<nav aria-label="Site"><a href="https://waterwavelab.org/docs/">Libraries</a><a href="{source}">Source</a></nav>
+<button type="button" class="ask" popovertarget="search" aria-label="Search" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>
+<button type="button" class="list" popovertarget="contents" aria-label="Contents"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Contents</span></button>
+<button type="button" id="theme-toggle" class="theme-toggle" aria-label="Cycle color theme" title="Cycle color theme"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2.4M12 19.600v2.400M4.930 4.930l1.700 1.700M17.370 17.370l1.700 1.700M2 12h2.400M19.600 12h2.400M6.630 17.370l-1.700 1.700M19.070 4.930l-1.700 1.700"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="icon icon-moon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9"/><path d="M20 3v4M22 5h-4"/></svg><span class="theme-label"></span></button>
+</div>
+</header>
+<div id="search" popover>
+<div class="find" role="search"><label for="find">Search {library}</label><input id="find" type="search" autofocus autocomplete="off" spellcheck="false" enterkeyhint="search"></div>
+<div class="found" hidden><p class="count" role="status"></p><ol class="results"></ol><p class="wider"><a href="https://waterwavelab.org/docs/">Search every library</a></p></div>
+</div>
+<div class="layout wrap">
+<aside id="contents" popover>
+<nav aria-label="Contents">{contents}</nav>
+<p class="editions"><a href="manual.pdf">Manual (PDF)</a><a href="{page}.md">This page in Markdown</a><a class="far" href="https://waterwavelab.org/docs/">All libraries</a><a class="far" href="{source}">Source</a></p>
+<p class="built">Version {version}, <time datetime="{built}">{day}</time></p>
+</aside>
+<main>{body}
+<nav class="turn" aria-label="Previous and next page">{turn}</nav>
+</main>
+</div>
+<footer class="bed">
+<div class="wrap"><p>{library} is a library of <a href="https://waterwavelab.org/">WaterWaveLab</a>, authored by <a href="https://www.denys-dutykh.com/">Dr. Denys Dutykh</a>.</p><p><a href="{source}">Source</a> · <a href="llms.txt">llms.txt</a></p></div>
+</footer>
+</body>
+</html>
