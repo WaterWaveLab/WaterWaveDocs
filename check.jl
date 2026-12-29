@@ -67,7 +67,7 @@ function check()
         end
         occursin(r"""href\s*=\s*"https?://[^"]+\.svg" """,html) && error("Use local assets for drawings.")
         links=replace(html,r"""<image xlink:href="data:image/png;base64,iVBORw0KGgo[A-Za-z0-9+/=]+(?=")"""=>"<image")
-        checklinks(f,links,targets,r"""(?:href|src)\s*=\s*"([^"]+)""")
+        checklinks(f,links,targets,r"""(?:href|src|data-still)\s*=\s*"([^"]+)""")
         twin=text("$p.md")
         cells=replace(html,r"<td [^>]*>"=>"<td>","\u00a0"=>" ",r"<em>([^<]+)</em><sub>(\w+)</sub>"=>s"\1_\2",
             r"<td><em>([^<]+)</em></td>"=>s"<td>\1</td>",r"<span class=\"[cvkd]\">([^<]*)</span>"=>s"\1")

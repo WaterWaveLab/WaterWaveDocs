@@ -244,6 +244,14 @@ function render()
             label=alt===nothing || occursin(r"(?i)\baria-label=|<title\b",svg) ? "" : " aria-label=\"$(alt[1])\""
             """<a href="$file" class="drawing"$label>$svg</a>"""
         end)
+        html=replace(html,r"""<img src="([\w-]+)\.(gif|webp)"([^>]*)>""" => x->begin
+            m=match(r"""<img src="([\w-]+)\.(gif|webp)"([^>]*)>""",x)
+            stem,ext=m[1],m[2]
+            rest=rstrip(replace(m[3],r"\s*/\s*$"=>""))
+            file="$stem.$ext"
+            still=isfile("$stem.svg") ? """ data-still="$stem.svg\"""" : ""
+            """<a href="$file" class="animation"$still><img src="$file"$rest loading="lazy" decoding="async"></a>"""
+        end)
         write("$p.html",webpage(i,colour(html)))
         authored && continue
         typ=typeset(chapters[p,:typst])

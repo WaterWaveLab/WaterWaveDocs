@@ -56,6 +56,36 @@
     box.append(button);
   }
 
+  // Animations ----------------------------------------------------------------------------------
+
+  // Every animation carries a synchronized static key-frame vector figure (data-still). Readers
+  // can toggle between the looping animation and the static frames, and reduced-motion preferences
+  // start on the static frames until the reader chooses to play.
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+  for (const link of document.querySelectorAll('main a.animation[data-still]')) {
+    const img = link.querySelector('img');
+    const stillSrc = link.dataset.still;
+    const gifSrc = img?.getAttribute('src');
+    if (!img || !stillSrc || !gifSrc) continue;
+    const box = make('div', 'animation-box');
+    const button = make('button', 'animation-toggle');
+    button.type = 'button';
+    let paused = reducedMotion;
+    const sync = () => {
+      img.setAttribute('src', paused ? stillSrc : gifSrc);
+      link.setAttribute('href', paused ? stillSrc : gifSrc);
+      button.textContent = paused ? 'Play animation' : 'Static frames';
+      button.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    };
+    button.addEventListener('click', () => {
+      paused = !paused;
+      sync();
+    });
+    sync();
+    link.replaceWith(box);
+    box.append(link, button);
+  }
+
   // Sections ------------------------------------------------------------------------------------
 
   const library = document.body.dataset.library; // the name of the library on one of its own pages

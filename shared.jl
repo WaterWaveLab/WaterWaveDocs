@@ -125,6 +125,15 @@ function insert(n,p,mode)
         cap=join(md(c,p,mode) for c in n.children)
         alt=plain(cap)
         return anchor(id,mode)*"![$alt]($key.svg)\n\n**«caption:$id».** $cap"
+    elseif kind=="animation"
+        id="fig-"*key
+        number(id,"fig-",mode)
+        cap=join(md(c,p,mode) for c in n.children)
+        alt=plain(cap)
+        if mode==:md
+            return anchor(id,mode)*"![$alt]($key.gif)\n\n**«caption:$id».** $cap ([Animation GIF]($key.gif) · [Static key-frames SVG]($key.svg))"
+        end
+        return anchor(id,mode)*"![$alt]($key.gif)\n\n**«caption:$id».** $cap"
     end
     rs=data["tables"][key]
     mode==:md && append!(shared[p],rs[2:end])
@@ -152,6 +161,14 @@ end
 function manual()
     for (kind,key) in values(inserts)
         kind=="drawing" && cp("../figures/$key.svg","$key.svg";force=true)
+        if kind=="animation"
+            gif="../figures/$key.gif"
+            still="../figures/$key.svg"
+            isfile(gif) && !islink(gif) || error("Supply the animation in docs/figures/$key.gif.")
+            isfile(still) && !islink(still) || error("Supply the synchronized static key-frame figure in docs/figures/$key.svg.")
+            cp(gif,"$key.gif";force=true)
+            cp(still,"$key.svg";force=true)
+        end
         if kind=="data"
             # Copy only measurements explicitly linked by the author.
             src="../data/$key.csv"

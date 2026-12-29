@@ -61,6 +61,7 @@
   include "/list.typ"
 }
 #let drawing(key,caption:none,width:90%,placement:auto) = figure(image("/figures/"+key+".svg",width:width),caption:caption,placement:placement)
+#let animation(key,caption:none,width:98%,placement:auto) = figure(image("/figures/"+key+".svg",width:width),caption:caption,placement:placement)
 #let name(key) = {
   assert(data.api.any(e=>e.first()==key),message:"Unknown public name "+key)
   link(label("api-"+key),raw(key))

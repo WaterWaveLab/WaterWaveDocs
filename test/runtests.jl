@@ -370,4 +370,32 @@ end
     @test occursin("[Dahlquist and Björck (2008)](models.md#cite-Dahlquist2008)", cmd_out)
     @test occursin("<a href=\"models.html#bibliography\">Bibliography</a>", chtml)
     @test occursin("id=\"cite-Dahlquist2008\"", mhtml)
+    # Synchronized @animation insert: GIF on web, static SVG montage in Typst PDF, toggle metadata and checks.
+    abook = joinpath(mktempdir(), "Anim")
+    cp(joinpath(@__DIR__, "Demo"), abook)
+    gif_bytes = UInt8[0x47,0x49,0x46,0x38,0x39,0x61,0x01,0x00,0x01,0x00,0x80,0x00,0x00,0xfb,0xf9,0xf4,0x17,0x36,0x5d,0x21,0xf9,0x04,0x01,0x00,0x00,0x00,0x00,0x2c,0x00,0x00,0x00,0x00,0x01,0x00,0x01,0x00,0x00,0x02,0x02,0x44,0x01,0x00,0x3b]
+    write(joinpath(abook, "docs", "figures", "wave_anim.gif"), gif_bytes)
+    cp(joinpath(abook, "docs", "figures", "interval.svg"), joinpath(abook, "docs", "figures", "wave_anim.svg"); force=true)
+    open(joinpath(abook, "docs", "src", "index.md"), "a") do io
+        println(io, "\n[Wave crest moving right.](@animation:wave_anim)\n")
+    end
+    write(joinpath(abook, "docs", "manual", "manual.typ"),
+          replace(text(joinpath(abook, "docs", "manual", "manual.typ")),
+                  "#reference()" => "#animation(\"wave_anim\", placement:none, caption:[Wave crest moving right (animated online).]) <fig-wave_anim>\n#reference()"))
+    run(Cmd(`$cmd models`; dir=abook))
+    ahtml = text(joinpath(abook, "docs", "build", "index.html"))
+    amd = text(joinpath(abook, "docs", "build", "index.md"))
+    @test isfile(joinpath(abook, "docs", "build", "wave_anim.gif"))
+    @test isfile(joinpath(abook, "docs", "build", "wave_anim.svg"))
+    @test occursin("href=\"wave_anim.gif\" class=\"animation\" data-still=\"wave_anim.svg\"", ahtml)
+    @test occursin("<img src=\"wave_anim.gif\"", ahtml)
+    @test occursin("loading=\"lazy\" decoding=\"async\"", ahtml)
+    @test occursin("![Wave crest moving right.](wave_anim.gif)", amd)
+    @test occursin("[Static key-frames SVG](wave_anim.svg)", amd)
+    @test occursin("Figure 2 of the manual", amd)
+    # Missing synchronized SVG or GIF fails cleanly.
+    rm(joinpath(abook, "docs", "figures", "wave_anim.gif"))
+    alog = IOBuffer()
+    aproc = run(pipeline(ignorestatus(Cmd(`$cmd models`; dir=abook)), stdout=devnull, stderr=alog))
+    @test !success(aproc) && occursin("Supply the animation in docs/figures/wave_anim.gif", String(take!(alog)))
 end

@@ -1,6 +1,10 @@
 <!-- Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org) -->
 # Changelog
 
+## 0.2.0
+
+Added first-class support for synchronized wave animations across the web pages, Markdown twins, and Typst manuals via `[caption](@animation:key)` and `#animation("key", caption:[...]) <fig-key>`. Each animation pairs a compact looping GIF (`docs/figures/<key>.gif`) with a synchronized static multi-panel vector key-frame figure (`docs/figures/<key>.svg`) that shares the exact figure number and manual page link, renders natively inside the PDF manual, and provides a zero-dependency Static frames / Play animation toggle in `reader.js` that respects `prefers-reduced-motion`.
+
 ## 0.1.1
 
 Docstring citations written as `[Author (Year)](@cite:Key)` now render cleanly as plain text in the Julia REPL and resolve as clickable links to the bibliography in HTML and Markdown pages, and every generated web page now displays a permanent Bibliography link in its left navigation sidebar.
