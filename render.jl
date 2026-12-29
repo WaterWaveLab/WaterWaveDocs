@@ -58,7 +58,7 @@ function bibliography(mode)
         doi,url=get(x,"DOI",""),get(x,"URL","")
         isempty(doi) ? startswith(url,"https://") || error("Start the url of $key with https://.") :
             valid_doi(doi) || error("Check the DOI for $key.")
-        place_on_web=isempty(doi) ? "[Scan]($url)" : "[doi:$doi](https://doi.org/$doi)"
+        place_on_web=isempty(doi) ? (occursin("github.com",url) ? "[Repository]($url)" : "[Scan]($url)") : "[doi:$doi](https://doi.org/$doi)"
         title=replace(x["title"],r"(?<=[.!?] )\p{Ll}"=>uppercase)
         s*=anchor("cite-"*key,mode)*"**[$i]** $author ($(year(x))). $title. *$place*$details. $place_on_web\n\n"
     end

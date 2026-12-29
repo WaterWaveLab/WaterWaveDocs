@@ -6,7 +6,7 @@ D.Selectors.matcher(::Type{BookFormat}, f, _) = f isa Book
 const api = Tuple{String,String,String,String}[]
 const sections = Dict(p=>Pair{String,String}[] for p in pages)
 const help = Dict{String,String}()
-sentence(s)=match(r"^(?:`[^`]*`|[^`])*?(?<!Eq)(?<!Eqs)(?<!\bp)[.!?](?=\s|$)|(?s:.*)",strip(s)).match
+sentence(s)=match(r"^(?:`[^`]*`|[^`])*?(?:[!?]|(?<!\bEq)(?<!\bEqs)(?<!\bp)(?<!\bpp)(?<!\bSec)(?<!\bFig)(?<!\bCh)(?<!\bVol)(?<!\bNo)(?<!\bal)\.|(?<=\bEq|\bEqs|\bp|\bpp|\bSec|\bFig|\bCh|\bVol|\bNo)\.(?!\s+[\d(])|(?<=\bet al)\.(?!\s+\())(?=\s|$)|(?s:.*)",strip(s)).match
 function shorthelp(asts,p,mode)
     para=first(x for a in asts for x in a.children if x.element isa M.Paragraph)
     s=replace(sentence(md(para,p,mode)),r"\[([^\]]+)\]\([^)]+\)"=>s"\1")

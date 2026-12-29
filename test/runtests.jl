@@ -49,6 +49,18 @@ end
     @test_throws "expected braces" unicode(raw"\frac{1}x")
 end
 
+@testset "Opening sentences skip abbreviations" begin
+    @test sentence("Apply the scheme of Blanes and Moan (2002), Table 2, pp. 316 and 318. Next.") ==
+        "Apply the scheme of Blanes and Moan (2002), Table 2, pp. 316 and 318."
+    @test sentence("Advance using the modes of Deeb et al. (2026). All modes share one solve.") ==
+        "Advance using the modes of Deeb et al. (2026)."
+    @test sentence("See Sec. 4, Fig. 2, Vol. 3, No. 1 and Eqs. (5)–(6). Done.") ==
+        "See Sec. 4, Fig. 2, Vol. 3, No. 1 and Eqs. (5)–(6)."
+    @test sentence("Is the answer No? Next question.") == "Is the answer No?"
+    @test sentence("No. Next question.") == "No."
+    @test sentence("Read Doe et al. Then apply the rule.") == "Read Doe et al."
+end
+
 @testset "Shared precision" begin
     @test fmt(9999.125,3)=="9999.125"
     @test fmt(9999.96,1)=="10,000.0"
