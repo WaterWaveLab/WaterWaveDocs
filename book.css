@@ -162,11 +162,11 @@ td.n{white-space:nowrap}
 td code{overflow-wrap:anywhere}
 table:has(td code){font-size:.94em;line-height:1.4}
 img{display:block;max-width:100%;margin:auto}
-.animation-box{position:relative;margin:1.1em 0}
+.animation-box{margin:1.1em 0}
 .animation{display:block;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:#fbf9f4}
 .animation img{display:block;width:100%;height:auto;margin:0}
-.animation-toggle{position:absolute;top:.45rem;right:.45rem;padding:.25rem .65rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper);color:var(--navy);font:.92rem var(--sans);opacity:.92}
-.animation-toggle:hover{background:var(--mark);opacity:1}
+.animation-toggle{display:block;margin:.45rem 0 0 auto;padding:.25rem .65rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper);color:var(--navy);font:.92rem var(--sans);cursor:pointer}
+.animation-toggle:hover{background:var(--mark)}
 .drawing svg{display:block;width:100%;height:auto;color:var(--ink)}
 .axes{stroke:var(--slate)}
 .labels{fill:var(--ink);font-family:var(--serif)}

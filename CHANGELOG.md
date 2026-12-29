@@ -1,6 +1,10 @@
 <!-- Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org) -->
 # Changelog
 
+## 0.2.1
+
+Moved the `.animation-toggle` control button cleanly outside the framed animation box (right-aligned directly beneath the figure in `book.css`) so the toggle never overlaps animation timestamps or static key-frame panels at desktop or mobile viewport widths.
+
 ## 0.2.0
 
 Added first-class support for synchronized wave animations across the web pages, Markdown twins, and Typst manuals via `[caption](@animation:key)` and `#animation("key", caption:[...]) <fig-key>`. Each animation pairs a compact looping GIF (`docs/figures/<key>.gif`) with a synchronized static multi-panel vector key-frame figure (`docs/figures/<key>.svg`) that shares the exact figure number and manual page link, renders natively inside the PDF manual, and provides a zero-dependency Static frames / Play animation toggle in `reader.js` that respects `prefers-reduced-motion`.
