@@ -73,7 +73,8 @@ function model_words(words,mode)
                 error("Give $(e.destination) a single name in docs/models.json.")
             key=only(n.children).element
             tag=key isa M.Code ? key.code : key.text
-            if e.destination=="@cite"
+            if e.destination=="@cite" || startswith(e.destination,"@cite:")
+                tag=e.destination=="@cite" ? tag : String(chopprefix(e.destination,"@cite:"))
                 tag==slug(tag) || error("Use a simple bibliography key instead of $tag.")
                 tag in refs || push!(refs,tag)
                 mode==:book && return "[@$tag]"

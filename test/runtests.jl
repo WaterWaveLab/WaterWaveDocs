@@ -342,4 +342,20 @@ end
     run(Cmd(`$cmd models`; dir=multi))
     @test occursin("ok-1", text(joinpath(multi, "docs", "build", "index.md")))
     @test occursin("ok-2", text(joinpath(multi, "docs", "build", "index.md")))
+    # Docstring citations with readable REPL labels (@cite:key) and visible Bibliography sidebar link on earlier pages.
+    cbook = joinpath(mktempdir(), "Cited")
+    cp(joinpath(@__DIR__, "Demo"), cbook)
+    cp(joinpath(@__DIR__, "refs.bib"), joinpath(cbook, "docs", "refs.bib"); force=true)
+    write(joinpath(cbook, "src", "Demo.jl"),
+          replace(text(joinpath(cbook, "src", "Demo.jl")),
+                  "Return the point halfway between `a` and `b`." =>
+                  "Return the point halfway between `a` and `b`, see [Dahlquist and Björck (2008)](@cite:Dahlquist2008)."))
+    run(Cmd(`$cmd models`; dir=cbook))
+    chtml = text(joinpath(cbook, "docs", "build", "index.html"))
+    cmd_out = text(joinpath(cbook, "docs", "build", "index.md"))
+    mhtml = text(joinpath(cbook, "docs", "build", "models.html"))
+    @test occursin("href=\"models.html#cite-Dahlquist2008\">Dahlquist and Björck (2008)</a>", chtml)
+    @test occursin("[Dahlquist and Björck (2008)](models.md#cite-Dahlquist2008)", cmd_out)
+    @test occursin("<a href=\"models.html#bibliography\">Bibliography</a>", chtml)
+    @test occursin("id=\"cite-Dahlquist2008\"", mhtml)
 end

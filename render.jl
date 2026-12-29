@@ -94,7 +94,8 @@ end
 function webpage(i,body)
     p=pages[i]
     contents=join("<a href=\"$q.html\""*(q==p ? " aria-current=\"page\"" : "")*">$(esc(titles[q]))</a>"*
-        (q==p ? join("<a class=\"section\" href=\"#$id\">$(esc(t))</a>" for (id,t) in sections[q]) : "") for q in pages)
+        (q==p ? join("<a class=\"section\" href=\"#$id\">$(esc(t))</a>" for (id,t) in sections[q]) : "") for q in pages)*
+        (!isempty(refs) && p!=last(pages) ? "<a href=\"$(last(pages)).html#bibliography\">Bibliography</a>" : "")
     step(j,rel,sign)=checkbounds(Bool,pages,j) ? "<a rel=\"$rel\" href=\"$(pages[j]).html\">$(replace(sign,"·"=>esc(titles[pages[j]])))</a>" : ""
     frame=text(joinpath(tool,"page.html"))
     if preview

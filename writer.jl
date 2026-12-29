@@ -41,8 +41,8 @@ D.Selectors.order(::Type{Citations}) = 2.5
 function D.Selectors.runner(::Type{Citations}, doc::D.Document)
     function visit(n,signature=false)
         e=n.element
-        if e isa M.Link && e.destination=="@cite"
-            key=rawlabel(n)
+        if e isa M.Link && (e.destination=="@cite" || startswith(e.destination,"@cite:"))
+            key=e.destination=="@cite" ? rawlabel(n) : String(chopprefix(e.destination,"@cite:"))
             key==slug(key) || error("Use a simple bibliography key instead of $key.")
             e.destination="#cite-$key"
             key in refs || push!(refs,key)

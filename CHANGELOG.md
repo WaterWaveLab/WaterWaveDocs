@@ -1,6 +1,10 @@
 <!-- Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org) -->
 # Changelog
 
+## 0.1.1
+
+Docstring citations written as `[Author (Year)](@cite:Key)` now render cleanly as plain text in the Julia REPL and resolve as clickable links to the bibliography in HTML and Markdown pages, and every generated web page now displays a permanent Bibliography link in its left navigation sidebar.
+
 ## 0.1.0
 
 Every authored manual now includes the Typst sources used to build it, with the shared examples and figures, sets the official library name (`<Name>.jl`) as its cover title with the descriptive title as its italic subtitle, allows tall example blocks to break cleanly across pages without margin overflow, and handles multi-underscore example keys in both implicit and explicit links. The web and plain text bibliographies give journal volumes, issues and page ranges or article numbers when supplied.
